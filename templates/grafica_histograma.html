@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block titulo %}Histograma - EstadísticaApp{% endblock %}
+{% block contenido %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header text-white" style="background-color:#8E44AD;">
+                <h5 class="mb-0"><i class="bi bi-bar-chart-steps me-2"></i>Histograma de Frecuencias</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Analiza la distribución de un conjunto de datos agrupándolos en intervalos.
+                    Muestra media, mediana y desviación estándar automáticamente.
+                </p>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Título</label>
+                        <input type="text" class="form-control" name="titulo"
+                               placeholder="Ej: Distribución de Calificaciones"
+                               value="{{ request.form.get('titulo', '') }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Valores (separados por comas)</label>
+                        <textarea class="form-control" name="valores" rows="4"
+                                  placeholder="Ej: 45,52,61,48,70,55,63,58,49,67"
+                                  required>{{ request.form.get('valores', '') }}</textarea>
+                        <div class="form-text">Mínimo 3 valores requeridos</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Número de intervalos</label>
+                            <input type="number" class="form-control" name="bins"
+                                   min="2" max="100" value="{{ request.form.get('bins', '10') }}">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Nombre del dato</label>
+                            <input type="text" class="form-control" name="etiqueta_x"
+                                   placeholder="Valores" value="{{ request.form.get('etiqueta_x', '') }}">
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn text-white" style="background-color:#8E44AD;">
+                            <i class="bi bi-bar-chart-steps me-2"></i>Generar Histograma
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                onclick="cargarEjemplo('histograma')">
+                            <i class="bi bi-lightbulb me-1"></i>Cargar Ejemplo
+                        </button>
+                    </div>
+                </form>
+                {% if error %}
+                <div class="alert alert-danger mt-3"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card border-0 bg-light">
+            <div class="card-body small text-muted">
+                <strong><i class="bi bi-info-circle me-1"></i>Sobre el histograma:</strong>
+                <ul class="mt-2 mb-0">
+                    <li>Línea roja = Media aritmética</li>
+                    <li>Línea verde = Mediana</li>
+                    <li>Útil para detectar distribuciones: normal, sesgada, bimodal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-3">
+                {% if grafica %}
+                    <div class="grafica-container">{{ grafica | safe }}</div>
+                {% else %}
+                    <div class="placeholder-grafica text-center py-5">
+                        <div style="font-size: 5rem; opacity: 0.2;">📈</div>
+                        <p class="text-muted mt-3">Ingresa los datos y presiona <strong>"Generar Histograma"</strong></p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+function cargarEjemplo(tipo) {
+    fetch(`/api/ejemplo/${tipo}`).then(r => r.json()).then(data => {
+        if (data.valores) document.querySelector('[name="valores"]').value = data.valores;
+        if (data.titulo)  document.querySelector('[name="titulo"]').value  = data.titulo;
+    });
+}
+</script>
+{% endblock %}

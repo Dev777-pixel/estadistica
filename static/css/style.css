@@ -1,0 +1,214 @@
+/* =============================================================================
+   ESTILOS PRINCIPALES - EstadísticaApp UMG 2026
+   Archivo: static/css/style.css
+   Descripción: Estilos personalizados que complementan a Bootstrap 5.
+   ============================================================================= */
+
+
+/* =============================================================================
+   VARIABLES DE COLORES (Custom Properties de CSS)
+   Permite cambiar los colores del tema desde un solo lugar
+   ============================================================================= */
+:root {
+    --color-primario:    #2C3E50;  /* Azul oscuro */
+    --color-acento:      #3498DB;  /* Azul claro */
+    --color-fondo:       #F8F9FA;  /* Gris muy claro */
+    --color-texto:       #2C3E50;  /* Texto principal */
+    --color-texto-claro: #6C757D;  /* Texto secundario */
+    --border-radius:     12px;     /* Radio de bordes redondeados */
+    --sombra:            0 4px 20px rgba(0,0,0,0.08);  /* Sombra suave */
+}
+
+/* =============================================================================
+   ESTILOS GENERALES
+   ============================================================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* El main crecerá para empujar el footer al final */
+main {
+    flex: 1;
+}
+
+/* =============================================================================
+   NAVBAR
+   ============================================================================= */
+.navbar {
+    padding: 0.75rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+}
+
+
+/* =============================================================================
+   SECCIÓN HERO (Página de inicio)
+   ============================================================================= */
+.hero-section {
+    background: linear-gradient(135deg, #EBF5FB 0%, #D6EAF8 50%, #EBF5FB 100%);
+    border-radius: var(--border-radius);
+    padding: 3rem 2rem !important;
+    margin-bottom: 2rem;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    animation: bounce 2s infinite;
+}
+
+/* Animación suave de rebote para el icono hero */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+}
+
+.badge-group .badge {
+    font-size: 0.8rem;
+    padding: 0.4em 0.8em;
+}
+
+/* =============================================================================
+   SECCIÓN TÍTULO
+   ============================================================================= */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    border-bottom: 3px solid var(--color-acento);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+
+/* =============================================================================
+   TARJETAS DE GRÁFICAS (Página de inicio)
+   ============================================================================= */
+.grafica-card {
+    border-radius: var(--border-radius) !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    border: 1px solid #E8E8E8 !important;
+}
+
+/* Efecto al pasar el mouse sobre la tarjeta */
+.grafica-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+}
+
+.grafica-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* =============================================================================
+   TARJETAS GENERALES (Formularios, etc.)
+   ============================================================================= */
+.card {
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--sombra);
+}
+
+.card-header {
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+.form-control {
+    border-radius: 8px;
+    border-color: #DEE2E6;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--color-acento);
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.15);
+}
+
+/* =============================================================================
+   CONTENEDOR DE GRÁFICA
+   ============================================================================= */
+.grafica-container {
+    width: 100%;
+    min-height: 400px;
+}
+
+/* Asegurar que los gráficos de Plotly sean responsivos */
+.grafica-container .plotly-graph-div {
+    width: 100% !important;
+}
+
+/* Área de placeholder (cuando no hay gráfica) */
+.placeholder-grafica {
+    background: linear-gradient(135deg, #F8F9FA, #E9ECEF);
+    border-radius: var(--border-radius);
+    border: 2px dashed #DEE2E6;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =============================================================================
+   BOTONES
+   ============================================================================= */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* =============================================================================
+   ALERTAS DE ERROR
+   ============================================================================= */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+.alert-danger {
+    background-color: #FDEDEC;
+    color: #922B21;
+}
+
+/* =============================================================================
+   FOOTER
+   ============================================================================= */
+.footer {
+    margin-top: auto;
+    padding: 1.5rem 0;
+}
+
+/* =============================================================================
+   RESPONSIVIDAD
+   ============================================================================= */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem !important;
+    }
+
+    .hero-icon {
+        font-size: 3rem;
+    }
+}

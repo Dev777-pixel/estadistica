@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block titulo %}Inicio - EstadísticaApp UMG{% endblock %}
+
+{% block contenido %}
+
+<!-- =========================================================================
+     SECCIÓN HERO - Presentación del proyecto
+     ========================================================================= -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="hero-icon mb-3">📊</div>
+            <h1 class="display-5 fw-bold text-primary">Aplicación de Estadística</h1>
+            <p class="lead text-muted mt-3">
+                Herramienta interactiva para la generación y visualización de
+                gráficas estadísticas. Ingresa tus datos y obtén representaciones
+                visuales claras e interactivas.
+            </p>
+            <div class="badge-group mt-3">
+                <span class="badge bg-primary me-2">Python</span>
+                <span class="badge bg-success me-2">Flask</span>
+                <span class="badge bg-info me-2">Plotly</span>
+                <span class="badge bg-warning me-2">NumPy</span>
+                <span class="badge bg-danger">Estadística</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================================================================
+     TARJETAS DE GRÁFICAS DISPONIBLES
+     ========================================================================= -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="section-title">
+            <i class="bi bi-collection me-2"></i>Gráficas Disponibles
+        </h2>
+        <p class="text-muted">Selecciona el tipo de gráfica que deseas generar:</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for grafica in graficas %}
+    <div class="col-md-6 col-lg-4">
+        <!-- Cada tarjeta es un enlace a la página de esa gráfica -->
+        <a href="{{ grafica.url }}" class="text-decoration-none">
+              <div class="card grafica-card h-100 shadow-sm border-0"
+                  style="border-left: 5px solid {{ grafica.border_color }} !important;">
+
+                <div class="card-body d-flex align-items-start">
+                    <!-- Icono grande de la gráfica -->
+                    <div class="grafica-icon me-3"
+                        style="background-color: {{ grafica.bg_color }};">
+                        <span style="font-size: 2rem;">{{ grafica.icono }}</span>
+                    </div>
+
+                    <!-- Información de la gráfica -->
+                    <div>
+                        <h5 class="card-title mb-1" style="color: {{ grafica.border_color }};">
+                            {{ grafica.nombre }}
+                        </h5>
+                        <p class="card-text text-muted small mb-0">
+                            {{ grafica.descripcion }}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer de la tarjeta -->
+                <div class="card-footer bg-transparent border-0 pt-0">
+                    <span class="btn btn-sm" style="color: {{ grafica.border_color }};">
+                        Generar gráfica <i class="bi bi-arrow-right"></i>
+                    </span>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- =========================================================================
+     SECCIÓN DE INFORMACIÓN
+     ========================================================================= -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="info-card card border-0 bg-light p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h5><i class="bi bi-info-circle-fill text-primary me-2"></i>
+                        ¿Cómo usar la aplicación?
+                    </h5>
+                    <ol class="mb-0">
+                        <li>Selecciona el tipo de gráfica que deseas generar.</li>
+                        <li>Ingresa tus datos separados por comas.</li>
+                        <li>Haz clic en <strong>"Generar Gráfica"</strong>.</li>
+                        <li>Explora la gráfica interactiva: zoom, hover, descarga.</li>
+                    </ol>
+                </div>
+                <div class="col-md-4 text-center mt-3 mt-md-0">
+                    <div class="stats-counter">
+                        <div class="counter-item">
+                            <span class="counter-number text-primary fw-bold fs-2">
+                                {{ graficas|length }}
+                            </span>
+                            <span class="counter-label text-muted d-block">
+                                Tipos de Gráficas
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

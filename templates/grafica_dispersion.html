@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block titulo %}Gráfica de Dispersión - EstadísticaApp{% endblock %}
+{% block contenido %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header text-white" style="background-color:#27AE60;">
+                <h5 class="mb-0"><i class="bi bi-scatter-chart me-2"></i>Gráfica de Dispersión</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Analiza la relación entre dos variables numéricas.
+                    Incluye automáticamente la línea de tendencia y el coeficiente de correlación.
+                </p>
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Título</label>
+                        <input type="text" class="form-control" name="titulo"
+                               placeholder="Ej: Correlación Peso-Altura"
+                               value="{{ request.form.get('titulo', '') }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Valores X (separados por comas)</label>
+                        <input type="text" class="form-control" name="valores_x"
+                               placeholder="Ej: 1,2,3,4,5"
+                               value="{{ request.form.get('valores_x', '') }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Valores Y (separados por comas)</label>
+                        <input type="text" class="form-control" name="valores_y"
+                               placeholder="Ej: 2.1,4.0,5.9,8.2,9.8"
+                               value="{{ request.form.get('valores_y', '') }}" required>
+                        <div class="form-text">Deben tener la misma cantidad de valores que X</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Nombre Eje X</label>
+                            <input type="text" class="form-control" name="etiqueta_x"
+                                   placeholder="Variable X" value="{{ request.form.get('etiqueta_x', '') }}">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Nombre Eje Y</label>
+                            <input type="text" class="form-control" name="etiqueta_y"
+                                   placeholder="Variable Y" value="{{ request.form.get('etiqueta_y', '') }}">
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn text-white" style="background-color:#27AE60;">
+                            <i class="bi bi-graph-up me-2"></i>Generar Gráfica
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm"
+                                onclick="cargarEjemplo('dispersion')">
+                            <i class="bi bi-lightbulb me-1"></i>Cargar Ejemplo
+                        </button>
+                    </div>
+                </form>
+                {% if error %}
+                <div class="alert alert-danger mt-3"><i class="bi bi-exclamation-triangle me-2"></i>{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card border-0 bg-light">
+            <div class="card-body small text-muted">
+                <strong><i class="bi bi-info-circle me-1"></i>Coeficiente de correlación r:</strong>
+                <ul class="mt-2 mb-0">
+                    <li><strong>r ≈ 1:</strong> Correlación positiva fuerte</li>
+                    <li><strong>r ≈ -1:</strong> Correlación negativa fuerte</li>
+                    <li><strong>r ≈ 0:</strong> Sin correlación lineal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-3">
+                {% if grafica %}
+                    <div class="grafica-container">{{ grafica | safe }}</div>
+                {% else %}
+                    <div class="placeholder-grafica text-center py-5">
+                        <div style="font-size: 5rem; opacity: 0.2;">🔵</div>
+                        <p class="text-muted mt-3">Ingresa los datos y presiona <strong>"Generar Gráfica"</strong></p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts_extra %}
+<script>
+function cargarEjemplo(tipo) {
+    fetch(`/api/ejemplo/${tipo}`).then(r => r.json()).then(data => {
+        if (data.valores_x) document.querySelector('[name="valores_x"]').value = data.valores_x;
+        if (data.valores_y) document.querySelector('[name="valores_y"]').value = data.valores_y;
+        if (data.titulo)    document.querySelector('[name="titulo"]').value    = data.titulo;
+    });
+}
+</script>
+{% endblock %}

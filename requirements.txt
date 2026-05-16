@@ -1,0 +1,27 @@
+# =============================================================================
+# DEPENDENCIAS DEL PROYECTO
+# =============================================================================
+# Archivo: requirements.txt
+# Descripción: Lista de todas las bibliotecas Python necesarias para ejecutar
+#              la aplicación. Se instalan con: pip install -r requirements.txt
+#
+# Versiones probadas con Python 3.9+
+# =============================================================================
+
+# --- Framework Web ---
+Flask==3.0.3              # Framework web principal (rutas, templates, servidor)
+
+# --- Gráficas Interactivas ---
+plotly==5.22.0            # Gráficas interactivas (principal librería de visualización)
+
+# --- Ciencia de Datos y Estadística ---
+numpy==1.26.4             # Operaciones matemáticas y estadísticas (arrays, media, etc.)
+pandas==2.2.2             # Manejo y análisis de datos en tablas (DataFrames)
+scipy==1.13.1             # Funciones estadísticas avanzadas (distribuciones, tests)
+
+# --- Regresión y Machine Learning (para línea de tendencia en dispersión) ---
+statsmodels==0.14.2       # Modelos estadísticos (regresión OLS, etc.)
+
+# --- Utilidades ---
+Werkzeug==3.0.3           # Librería WSGI para Flask (manejo de requests, seguridad)
+Jinja2==3.1.4             # Motor de templates HTML (usado por Flask)

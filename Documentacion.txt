@@ -1,0 +1,190 @@
+Documentación del Proyecto — Aplicación Web de Estadística
+
+Fecha: 15 de mayo de 2026
+
+Resumen
+-------
+Proyecto base en Python + Flask que genera gráficas estadísticas interactivas con Plotly. Incluye plantillas Jinja2, CSS y JS básicos, validaciones de entrada y un endpoint de ejemplos para auto-completar formularios. El objetivo es que cada compañero añada su propia gráfica siguiendo la guía.
+
+Cómo ejecutar (desarrollo)
+-------------------------
+1) Abrir terminal en la carpeta del proyecto:
+
+	 cd "/Volumes/EMMA SSD/Proyectos/Estadistica_python"
+
+2) Instalar dependencias:
+
+	 pip3 install -r requirements.txt
+
+3) Ejecutar la aplicación:
+
+	 python3 app.py
+
+4) Abrir en el navegador: http://localhost:5000
+
+Nota: `debug=True` está activo para desarrollo; cambiar a `debug=False` en producción.
+
+Dependencias principales
+-----------------------
+- Python 3.9+
+- Flask 3.x — servidor y enrutamiento
+- Plotly 5.x — gráficas interactivas (se incrustan como HTML)
+- NumPy — cálculos estadísticos (media, mediana, percentiles, IQR, correlación)
+- pandas — opcional, recomendado para carga/transformación de CSV
+- statsmodels — necesario si se usa `trendline="ols"` en la dispersión
+
+Los paquetes están listados en `requirements.txt`.
+
+Estructura del proyecto
+-----------------------
+Estadistica_python/
+	app.py
+	requirements.txt
+	graficas/
+		__init__.py
+		grafica_barras.py
+		grafica_pastel.py
+		grafica_dispersion.py
+		grafica_histograma.py
+		grafica_lineal.py
+		grafica_boxplot.py
+	templates/
+		base.html
+		index.html
+		grafica_*.html
+	static/
+		css/style.css
+		js/main.js
+	Documentacion.txt
+
+Responsabilidad de carpetas
+ - `graficas/`: funciones que generan figuras Plotly y devuelven HTML.
+ - `templates/`: vistas Jinja2 para cada ruta.
+ - `static/`: CSS y JS del frontend.
+
+Flujo de la aplicación
+----------------------
+1) Usuario abre `/` y selecciona una gráfica.
+2) Cada gráfica tiene una ruta (p. ej. `/barras`) con formulario y botón de ejemplo.
+3) Al enviar (POST), `app.py` valida datos con `utils/validaciones.py`.
+4) Si es válido, llama a la función en `graficas/` que construye la figura Plotly.
+5) La figura se convierte a HTML con `fig.to_html(full_html=False, include_plotlyjs="cdn")` y se inserta en la plantilla con `{{ grafica | safe }}`.
+
+Hay un endpoint `GET /api/ejemplo/<tipo>` que devuelve JSON con datos de ejemplo.
+
+Descripción de archivos importantes
+----------------------------------
+- `app.py`: punto de entrada, define rutas GET/POST para cada gráfica y el endpoint de ejemplos. Valida formularios y gestiona errores.
+
+- `graficas/grafica_barras.py`:
+	- Función: `generar_grafica_barras(etiquetas, valores, titulo)`
+	- Usa `plotly.express.bar` con color y texto en barras.
+
+- `graficas/grafica_pastel.py`:
+	- Función: `generar_grafica_pastel(etiquetas, valores, titulo)`
+	- Usa `plotly.express.pie` con `hole=0.3` para donut.
+
+- `graficas/grafica_dispersion.py`:
+	- Función: `generar_grafica_dispersion(valores_x, valores_y, titulo, etiqueta_x, etiqueta_y)`
+	- Usa `plotly.express.scatter` con `trendline="ols"` (statsmodels) y calcula correlación Pearson.
+
+- `graficas/grafica_histograma.py`:
+	- Función: `generar_grafica_histograma(valores, titulo, bins, etiqueta_x)`
+	- Usa `plotly.express.histogram`. Añade `add_vline` para media y mediana.
+
+- `graficas/grafica_lineal.py`:
+	- Función: `generar_grafica_lineal(etiquetas, valores, titulo, etiqueta_x, etiqueta_y)`
+	- Usa `plotly.express.line` con marcadores y anotaciones.
+
+- `graficas/grafica_boxplot.py`:
+	- Función: `generar_grafica_boxplot(valores, titulo, nombre_dato)`
+	- Usa `plotly.graph_objects.Box` con `boxpoints="all"` y calcula IQR/outliers.
+
+- `utils/validaciones.py`:
+	- `validar_numeros(texto)`: parsea coma-separados a lista de floats.
+	- `validar_etiquetas(texto)`: parsea etiquetas y limita cantidad.
+	- `validar_entero_positivo(texto, nombre)`: valida parámetros enteros como `bins`.
+
+- `templates/base.html`: plantilla maestra con navbar, dropdown de gráficas y bloques para contenido y scripts.
+- `templates/index.html`: página principal con tarjetas y menú de gráficas.
+- `static/js/main.js`: funciones `inicializarContadores()`, `marcarNavActivo()`, `cargarEjemplo(tipo)`, `mostrarNotificacion()`.
+- `static/css/style.css`: variables CSS, animaciones y estilos para placeholders.
+
+Validaciones y límites actuales
+------------------------------
+- Máximo de valores numéricos: 500 entradas (configurable).
+- Máximo de etiquetas: 100.
+- Se limpian espacios y se filtran entradas vacías antes de convertir a `float`.
+- Errores se muestran con alertas Bootstrap en las plantillas.
+
+Recomendación: añadir validación de tipo/tamaño al implementar carga de CSV.
+
+Guía rápida para añadir una nueva gráfica
+---------------------------------------
+1) Crear `graficas/grafica_tunombre.py` con `generar_grafica_tunombre(...) -> str` que devuelva HTML Plotly.
+2) Importarla en `app.py` y añadir ruta GET/POST que valida y renderiza.
+3) Crear `templates/grafica_tunombre.html` extendiendo `base.html` (copiar una existente).
+4) Añadir la opción a `graficas_disponibles` en `app.py` para que aparezca en el index y el navbar.
+5) Documentar la función con docstring y ejemplo de uso.
+
+Buenas prácticas: mantener generadores puros (sin dependencias Flask) para facilitar tests.
+
+Pruebas recomendadas
+--------------------
+- Unit tests para `utils/validaciones.py`.
+- Tests para funciones en `graficas/` que verifiquen que devuelven HTML válidos y manejan edge-cases.
+- Tests de integración para rutas POST en `app.py` usando `Flask` test client.
+
+Checklist — Qué ya está implementado
+----------------------------------
+- Servidor Flask con rutas para 6 gráficas.
+- Módulos en `graficas/` que generan HTML Plotly.
+- Plantillas y recursos estáticos básicos.
+- Validaciones de entrada y manejo de errores básicos.
+- Endpoint de ejemplo `/api/ejemplo/<tipo>`.
+
+Pendientes para cumplir todo lo solicitado en el PDF (tareas para repartir)
+---------------------------------------------------------------------
+1) Revisar y mapear requisitos del PDF a tareas concretas y comprobables.
+	 - Responsable: equipo.
+
+2) Cada compañero implementa su(s) gráficas faltantes (módulo + template + ruta).
+
+3) Implementar carga y procesamiento de datasets (CSV):
+	 - Endpoint y UI para subir archivos.
+	 - Procesado con `pandas`.
+	 - Validaciones de formato y tamaño.
+
+4) Exportes e informe final:
+	 - Exportar gráficas a PNG/PDF (Plotly + `kaleido` o `orca`).
+	 - Generar informe final en PDF con resultados y conclusiones.
+
+5) Documentación del análisis: completar reporte con hipótesis, metodología y conclusiones.
+
+6) Tests automáticos: pytest para utilidades y tests de integración para rutas.
+
+7) Despliegue: crear `Dockerfile`, `docker-compose`, y guía para producción (Gunicorn + Nginx).
+
+8) Accesibilidad/UI: revisar contraste, etiquetas aria y usabilidad de formularios.
+
+9) Revisión/Refactor: revisar límites y manejo robusto de errores 500.
+
+10) Preparar presentación: slides y demo en vivo.
+
+Sugerencia de reparto (ejemplo)
+------------------------------
+- Persona A: carga CSV + validaciones + tests de ingestión.
+- Persona B: exportes a PNG/PDF y generación de informe.
+- Persona C: añadir gráficas nuevas y documentarlas.
+- Persona D: tests unitarios/integración y scripts CI.
+- Persona E: Dockerfile, despliegue y guía para presentación.
+
+Notas finales
+------------
+- Mantener las funciones de `graficas/` puras para facilitar testing.
+- Documentar cada nueva gráfica con docstring y ejemplo de uso.
+- Antes de la entrega, desactivar `debug`, ejecutar con Gunicorn y verificar el despliegue.
+
+Si quieres, puedo dividir los pendientes en tareas individuales y generar issues o un tablero Kanban con asignaciones.
+
+Fin del documento.
